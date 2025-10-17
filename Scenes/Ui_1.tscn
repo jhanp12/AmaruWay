@@ -1,0 +1,166 @@
+[gd_scene load_steps=9 format=3 uid="uid://ds2e0x6qo8o10"]
+
+[ext_resource type="Texture2D" uid="uid://cxjlayou0npik" path="res://Resources/1.jpg" id="1_6mn38"]
+[ext_resource type="Script" uid="uid://b4jqpyemv2824" path="res://Scripts/ui_1.gd" id="1_qopbk"]
+[ext_resource type="AudioStream" uid="uid://d3pi0lkv4dvjw" path="res://audio/VozWelcome.mp3" id="3_vepwj"]
+[ext_resource type="Theme" uid="uid://fndmq1ik0wyi" path="res://Resources/ui/kenneyUI-green.tres" id="3_xrtyj"]
+[ext_resource type="Texture2D" uid="uid://drxpomi2wuf2c" path="res://Resources/icons8-visualmente-deteriorado-96.png" id="4_yiv64"]
+
+[sub_resource type="Animation" id="Animation_vepwj"]
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("UI1:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("UI2:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(723, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_qopbk"]
+resource_name = "anim"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("UI1:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-722, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("UI2:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(723, 0), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xrtyj"]
+_data = {
+&"RESET": SubResource("Animation_vepwj"),
+&"anim": SubResource("Animation_qopbk")
+}
+
+[node name="UI" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_qopbk")
+
+[node name="UI1" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="UI1"]
+layout_mode = 0
+offset_left = 101.0
+offset_top = 267.0
+offset_right = 613.0
+offset_bottom = 779.0
+texture = ExtResource("1_6mn38")
+
+[node name="ColorRect" type="ColorRect" parent="UI1"]
+z_index = -1
+layout_mode = 0
+offset_left = -976.0
+offset_top = -913.0
+offset_right = 1580.0
+offset_bottom = 2059.0
+
+[node name="Comenzar" type="Button" parent="UI1"]
+layout_mode = 0
+offset_left = 256.0
+offset_top = 893.0
+offset_right = 343.0
+offset_bottom = 924.0
+scale = Vector2(2, 2)
+theme = ExtResource("3_xrtyj")
+text = "Comenzar"
+
+[node name="UI2" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 723.0
+offset_right = 723.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect2" type="ColorRect" parent="UI2"]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="UI2"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 245.0
+offset_top = 993.0
+offset_right = 375.324
+offset_bottom = 1035.25
+scale = Vector2(2, 2)
+theme = ExtResource("3_xrtyj")
+text = "Mapeado 1"
+
+[node name="Button2" type="Button" parent="UI2"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 239.0
+offset_top = 1109.0
+offset_right = 375.324
+offset_bottom = 1151.25
+scale = Vector2(2, 2)
+theme = ExtResource("3_xrtyj")
+text = "Mapeado 2"
+
+[node name="Icons8-visualmente-deteriorado-96" type="Sprite2D" parent="UI2"]
+position = Vector2(391, 448)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("4_yiv64")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_xrtyj")
+}
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_vepwj")
+autoplay = true
